@@ -88,7 +88,9 @@ export function ApplicationForm({ categoryId }: ApplicationFormProps) {
   const isKidCourse =
     categoryId === SwimmingCategoryId.BASIC ||
     categoryId === SwimmingCategoryId.ADVANCED ||
-    categoryId === SwimmingCategoryId.CONDITION;
+    categoryId === SwimmingCategoryId.CONDITION ||
+    categoryId === SwimmingCategoryId.FISH ||
+    categoryId === SwimmingCategoryId.DOLPHIN;
 
   const isAdultCourse = categoryId === SwimmingCategoryId.ADULT;
 
