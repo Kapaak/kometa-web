@@ -9,7 +9,7 @@ import { IndividualCourse } from '../../components';
 import * as S from './PoolServiceSection.style';
 
 export const PoolServiceSection = () => {
-  const { id, services } = useSwimmingPoolConfig();
+  const { id, services, swimmingSkillsGuideUrl } = useSwimmingPoolConfig();
   const poolPath = getSwimmingPoolPath(id);
 
   return (
@@ -30,7 +30,11 @@ export const PoolServiceSection = () => {
             />
           ))}
         </S.Services>
-        <SwimmingSkillsGuide />
+        {swimmingSkillsGuideUrl && (
+          <S.SkillsGuideContainer>
+            <SwimmingSkillsGuide href={swimmingSkillsGuideUrl} />
+          </S.SkillsGuideContainer>
+        )}
         <IndividualCourse />
       </MaxWidth>
     </S.ServiceSection>

@@ -24,3 +24,7 @@ export const Services = styled(Flex)`
     }
   `}
 `;
+
+export const SkillsGuideContainer = styled.div`
+  padding-top: 4rem;
+`;

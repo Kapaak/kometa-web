@@ -12,7 +12,7 @@ export function PoolDetailSkillsGuideSection() {
   return (
     <S.SkillsGuideSection>
       <MaxWidth>
-        <SwimmingSkillsGuide />
+        <SwimmingSkillsGuide href={swimmingSkillsGuideUrl} />
       </MaxWidth>
     </S.SkillsGuideSection>
   );
