@@ -120,6 +120,8 @@ export type SwimmingPoolConfig = {
     imageAlt?: string;
   };
   services: PoolService[];
+  // Pool-specific category names, e.g. "Začátečníci" instead of "Zdokonalovací plavání".
+  categoryNames?: Partial<Record<SwimmingCategoryId, string>>;
   // Categories that have their own detail page for this pool.
   categories: SwimmingCategoryId[];
   // Categories that accept online applications.

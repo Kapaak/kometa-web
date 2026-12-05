@@ -2,6 +2,7 @@ import { swimmingPoolConfigs } from '~/config/swimming-pools';
 import { swimmingCategories } from '~/constants/categories';
 import { SwimmingCategoryId } from '~/types';
 import { SwimmingPoolConfig, SwimmingPoolId } from '~/types/swimming-pool';
+import { getCategoryNameByCategoryId } from '~/utils/category';
 
 export function getSwimmingPoolConfig(swimmingPoolId: string) {
   return swimmingPoolConfigs[swimmingPoolId as SwimmingPoolId];
@@ -61,5 +62,19 @@ export function getSwimmingPoolCategoryPaths(
 
       return slug ? [{ params: { poolId: pool.id, categoryId: slug } }] : [];
     })
+  );
+}
+
+/**
+ * Category name as the pool calls it,
+ * falls back to the general category name.
+ */
+export function getSwimmingPoolCategoryName(
+  pool: SwimmingPoolConfig,
+  categoryId: string
+) {
+  return (
+    pool.categoryNames?.[categoryId as SwimmingCategoryId] ??
+    getCategoryNameByCategoryId(categoryId)
   );
 }

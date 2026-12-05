@@ -1,5 +1,6 @@
 import PoolImage from '~/public/images/swimming-pool/kravi-hora/pool.jpeg';
 
+import { SwimmingCategoryId } from '~/types';
 import { SwimmingPoolConfig, SwimmingPoolId } from '~/types/swimming-pool';
 
 import {
@@ -35,6 +36,9 @@ export const kraviHoraConfig: SwimmingPoolConfig = {
   services: kraviHoraServices,
   categories: kraviHoraCategories,
   applicationCategories: kraviHoraCategories,
+  categoryNames: {
+    [SwimmingCategoryId.ADVANCED]: 'Začátečníci',
+  },
   detailInformation: kraviHoraPoolDetailInformation,
   swimmingSkillsGuideUrl: '/files/kravi-hora/plavecke-schopnosti.pdf',
 };

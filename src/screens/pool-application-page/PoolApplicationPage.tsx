@@ -4,10 +4,9 @@ import { BreadcrumbsLayout } from '~/components/BreadcrumbsLayout';
 import { useSwimmingPoolConfig } from '~/contexts/SwimmingPoolConfigContext';
 import { Headline, MaxWidth } from '~/ui/components/atoms';
 import {
-  getCategoryNameByCategoryId,
-  getCategoryNameBySlug,
-} from '~/utils/category';
-import { getSwimmingPoolPath } from '~/utils/swimming-pool';
+  getSwimmingPoolCategoryName,
+  getSwimmingPoolPath,
+} from '~/utils/swimming-pool';
 
 import { ApplicationsClosed } from './parts/ApplicationsClosed';
 
@@ -26,7 +25,12 @@ export function PoolApplicationPage({
 }: PoolApplicationPageProps) {
   const router = useRouter();
 
-  const { id, name } = useSwimmingPoolConfig();
+  const swimmingPoolConfig = useSwimmingPoolConfig();
+  const { id, name } = swimmingPoolConfig;
+  const categoryName = getSwimmingPoolCategoryName(
+    swimmingPoolConfig,
+    categoryId
+  );
   const poolPath = getSwimmingPoolPath(id);
 
   if (!applicationsOpen) {
@@ -39,7 +43,7 @@ export function PoolApplicationPage({
     { label: 'Domů', href: '/' },
     { label: name, href: poolPath },
     {
-      label: getCategoryNameBySlug(router.query.categoryId as string),
+      label: categoryName,
       href: `${poolPath}/${router.query.categoryId}`,
     },
     {
@@ -52,7 +56,7 @@ export function PoolApplicationPage({
     <BreadcrumbsLayout breadcrumbs={breadcrumbs}>
       <S.ApplicationPageSection>
         <MaxWidth>
-          <Headline>{getCategoryNameByCategoryId(categoryId)}</Headline>
+          <Headline>{categoryName}</Headline>
           <ApplicationForm categoryId={categoryId} />
         </MaxWidth>
       </S.ApplicationPageSection>

@@ -4,8 +4,10 @@ import { BreadcrumbsLayout } from '~/components/BreadcrumbsLayout';
 import { useSwimmingPoolConfig } from '~/contexts/SwimmingPoolConfigContext';
 import { useInfoBarStatus } from '~/hooks/useInfoBar';
 import { InfoBar } from '~/ui/components/molecules/InfoBar';
-import { getCategoryNameBySlug } from '~/utils/category';
-import { getSwimmingPoolPath } from '~/utils/swimming-pool';
+import {
+  getSwimmingPoolCategoryName,
+  getSwimmingPoolPath,
+} from '~/utils/swimming-pool';
 
 import { AvailableLecturesContextProvider } from './contexts/AvailableLecturesContext';
 import { useSwimmingPoolDetailPageContext } from './contexts/SwimmingPoolDetailPageContext';
@@ -26,14 +28,15 @@ export function SwimmingPoolDetailScreen({
   categoryId,
 }: SwimmingPoolDetailScreenProps) {
   const router = useRouter();
-  const { id, name } = useSwimmingPoolConfig();
+  const swimmingPoolConfig = useSwimmingPoolConfig();
+  const { id, name } = swimmingPoolConfig;
 
   const breadcrumbs = [
     { label: 'Domů', href: '/' },
     { label: 'Bazény', href: '/kurzy-pro-deti' },
     { label: name, href: getSwimmingPoolPath(id) },
     {
-      label: getCategoryNameBySlug(router.query.categoryId as string),
+      label: getSwimmingPoolCategoryName(swimmingPoolConfig, categoryId),
       href: router.asPath,
     },
   ];

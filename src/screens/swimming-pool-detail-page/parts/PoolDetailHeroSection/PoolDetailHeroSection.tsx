@@ -24,9 +24,11 @@ import {
   VerticalStack,
 } from '~/ui/components/atoms';
 import { IconText } from '~/ui/components/molecules';
-import { getCategoryNameByCategoryId } from '~/utils/category';
 import { dayTranslationAbbr } from '~/utils/day';
-import { getSwimmingPoolPath } from '~/utils/swimming-pool';
+import {
+  getSwimmingPoolCategoryName,
+  getSwimmingPoolPath,
+} from '~/utils/swimming-pool';
 
 import { Calendar, SemesterRange, TimeSlotPrice } from '../../components';
 import { useAvailableLecturesContext } from '../../contexts/AvailableLecturesContext';
@@ -39,7 +41,8 @@ export function PoolDetailHeroSection() {
 
   const router = useRouter();
 
-  const { id, detailInformation, contact } = useSwimmingPoolConfig();
+  const swimmingPoolConfig = useSwimmingPoolConfig();
+  const { id, detailInformation, contact } = swimmingPoolConfig;
   const poolPath = getSwimmingPoolPath(id);
   const basicInfoPath = `${poolPath}#zakladni-informace`;
   const applicationPath = `${poolPath}/${router.query.categoryId}/prihlasky`;
@@ -87,7 +90,7 @@ export function PoolDetailHeroSection() {
             <S.SectionDescriptionContainer>
               <S.SectionTextContainer>
                 <Headline variant="h1">
-                  {getCategoryNameByCategoryId(categoryId)}
+                  {getSwimmingPoolCategoryName(swimmingPoolConfig, categoryId)}
                 </Headline>
                 <Text variant="body2">{description}</Text>
 

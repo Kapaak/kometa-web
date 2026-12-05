@@ -6,13 +6,15 @@ import { toast, ToastContainer } from 'react-toastify';
 import { useSendEmail } from '~/adapters/emailAdapter';
 import { useAppendGoogleSheet } from '~/adapters/sheetAdapter';
 import { useSwimmingPoolConfig } from '~/contexts/SwimmingPoolConfigContext';
-import { SwimmingCategoryId, SwimmingCategoryTranslation } from '~/types';
+import { SwimmingCategoryId } from '~/types';
 import { Button, Flex } from '~/ui/components/atoms';
-import { getCategoryNameByCategoryId } from '~/utils/category';
 import { getDayAbbreviationWithoutDiacritics } from '~/utils/day';
 import { isDevelopment } from '~/utils/environment';
 import { calculatePriceAfterDiscount, getSemesterPrice } from '~/utils/price';
-import { getSwimmingPoolPath } from '~/utils/swimming-pool';
+import {
+  getSwimmingPoolCategoryName,
+  getSwimmingPoolPath,
+} from '~/utils/swimming-pool';
 
 import { SuccessApplicationDialog } from '../../components';
 import {
@@ -47,7 +49,8 @@ export function ApplicationForm({ categoryId }: ApplicationFormProps) {
 
   const router = useRouter();
 
-  const { id: swimmingPoolId } = useSwimmingPoolConfig();
+  const swimmingPoolConfig = useSwimmingPoolConfig();
+  const { id: swimmingPoolId } = swimmingPoolConfig;
 
   const { lectures, getLectureById, preliminary, availableLecturesOptions } =
     useApplicationFormContext();
@@ -127,9 +130,7 @@ export function ApplicationForm({ categoryId }: ApplicationFormProps) {
             lectureById?.discount ?? 0
           )
         ),
-        category: getCategoryNameByCategoryId(
-          categoryId
-        ) as SwimmingCategoryTranslation,
+        category: getSwimmingPoolCategoryName(swimmingPoolConfig, categoryId),
       }).catch(() =>
         toast.error('Přihláška byla vytvořena, ale email se nepodařilo odeslat')
       );
@@ -161,9 +162,7 @@ export function ApplicationForm({ categoryId }: ApplicationFormProps) {
             lectureById?.discount ?? 0
           )
         ),
-        category: getCategoryNameByCategoryId(
-          categoryId
-        ) as SwimmingCategoryTranslation,
+        category: getSwimmingPoolCategoryName(swimmingPoolConfig, categoryId),
       });
 
       setShowSuccessDialog(true);

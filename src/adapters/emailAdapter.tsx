@@ -2,7 +2,6 @@ import { toast } from 'react-toastify';
 
 import { useMutation } from '@tanstack/react-query';
 
-import { SwimmingCategoryTranslation } from '~/types';
 import { getDayFullName } from '~/utils/day';
 import { fetchPost } from '~/utils/fetch';
 
@@ -15,7 +14,7 @@ export type SendEmailAdapter = {
   dayId?: number;
   time?: string;
   priceWithDiscount: number;
-  category?: SwimmingCategoryTranslation;
+  category?: string;
   // The server picks the email template and sender based on these.
   swimmingPoolId: string;
   categoryId: string;

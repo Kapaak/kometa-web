@@ -4,10 +4,9 @@ import { BreadcrumbsLayout } from '~/components/BreadcrumbsLayout';
 import { useSwimmingPoolConfig } from '~/contexts/SwimmingPoolConfigContext';
 import { Headline, MaxWidth, Text, VerticalStack } from '~/ui/components/atoms';
 import {
-  getCategoryNameByCategoryId,
-  getCategoryNameBySlug,
-} from '~/utils/category';
-import { getSwimmingPoolPath } from '~/utils/swimming-pool';
+  getSwimmingPoolCategoryName,
+  getSwimmingPoolPath,
+} from '~/utils/swimming-pool';
 
 import { ApplicationsClosed } from './parts/ApplicationsClosed';
 
@@ -30,7 +29,12 @@ export function PreliminaryPoolApplicationPage({
 }: PreliminaryPoolApplicationPageProps) {
   const router = useRouter();
 
-  const { id, name } = useSwimmingPoolConfig();
+  const swimmingPoolConfig = useSwimmingPoolConfig();
+  const { id, name } = swimmingPoolConfig;
+  const categoryName = getSwimmingPoolCategoryName(
+    swimmingPoolConfig,
+    categoryId
+  );
   const poolPath = getSwimmingPoolPath(id);
 
   if (!applicationsOpen) {
@@ -41,7 +45,7 @@ export function PreliminaryPoolApplicationPage({
     { label: 'Domů', href: '/' },
     { label: name, href: poolPath },
     {
-      label: getCategoryNameBySlug(router.query.categoryId as string),
+      label: categoryName,
       href: `${poolPath}/${router.query.categoryId}`,
     },
     {
@@ -56,7 +60,7 @@ export function PreliminaryPoolApplicationPage({
         <MaxWidth>
           <VerticalStack gap="1rem">
             <Text variant="body3">Předběžná přihláška</Text>
-            <Headline>{getCategoryNameByCategoryId(categoryId)}</Headline>
+            <Headline>{categoryName}</Headline>
           </VerticalStack>
 
           <ApplicationForm categoryId={categoryId} />
