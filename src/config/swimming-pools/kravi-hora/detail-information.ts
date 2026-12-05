@@ -23,25 +23,6 @@ const LARGE_POOL = {
 // Lesson length is the same as in Lužánky.
 const DURATION = 55;
 
-// TODO(kravi-hora): when to arrive, changing rooms and handing over of children.
-const FIRST_LECTURE: PoolInformation['initialLectureSection'] = {
-  requiredEquipment: {
-    items: [
-      'Plavky a ručník',
-      'Plavací čepici a brýle',
-      'Přezůvky na bazén',
-      'Mýdlo nebo sprchový gel',
-    ],
-    description:
-      'Kartičku se jménem obdržíte na první hodině. Potápěčské brýle ani šnorchl v našich kurzech nepoužíváme.',
-  },
-  arrivalTime: {
-    descriptions: [
-      'Potvrzení pro zdravotní pojišťovny a průkazky ke vstupu na bazén budu vydávat 1. den kurzu ve vstupní hale bazénu (po předložení potvrzení o zaplacení).',
-    ],
-  },
-};
-
 export const kraviHoraPoolDetailInformation: Partial<
   Record<SwimmingCategoryId, PoolInformation>
 > = {
@@ -52,7 +33,6 @@ export const kraviHoraPoolDetailInformation: Partial<
         'Rybičky jsou neplavci od 3 let. Pomáháme překonat strach z vody. Formou her a zábavného plavání děti učíme základním plaveckým dovednostem, kopání nohou a udržení těla na hladině.',
       duration: DURATION,
     },
-    initialLectureSection: FIRST_LECTURE,
   },
   [SwimmingCategoryId.DOLPHIN]: {
     image: BasicLecture,
@@ -61,7 +41,6 @@ export const kraviHoraPoolDetailInformation: Partial<
         'Delfínci jsou plavci, kteří se již učí základy plaveckých způsobů kraul a znak. Šikovné děti připravujeme na velký bazén.',
       duration: DURATION,
     },
-    initialLectureSection: FIRST_LECTURE,
   },
   [SwimmingCategoryId.ADVANCED]: {
     image: AdvancedLecture,
@@ -71,7 +50,6 @@ export const kraviHoraPoolDetailInformation: Partial<
       duration: DURATION,
       poolParameters: LARGE_POOL,
     },
-    initialLectureSection: FIRST_LECTURE,
   },
   [SwimmingCategoryId.CONDITION]: {
     image: AdvancedLecture,
@@ -84,6 +62,5 @@ export const kraviHoraPoolDetailInformation: Partial<
     skillLevelSection:
       luzankyPoolDetailInformation[SwimmingCategoryId.CONDITION]
         ?.skillLevelSection,
-    initialLectureSection: FIRST_LECTURE,
   },
 };

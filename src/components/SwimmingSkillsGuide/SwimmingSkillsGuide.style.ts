@@ -4,6 +4,6 @@ export const SwimmingSkillsGuide = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
-  padding-top: 6rem;
+  gap: 1.2rem;
+  padding-top: 4rem;
 `;

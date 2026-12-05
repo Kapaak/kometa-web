@@ -1,9 +1,10 @@
+import { SwimmingSkillsGuide } from '~/components/SwimmingSkillsGuide';
 import { useSwimmingPoolConfig } from '~/contexts/SwimmingPoolConfigContext';
 import { MaxWidth } from '~/ui/components/atoms';
 import { ServiceCardDescription } from '~/ui/components/molecules';
 import { getSwimmingPoolPath } from '~/utils/swimming-pool';
 
-import { IndividualCourse, SwimmingSkillsGuide } from '../../components';
+import { IndividualCourse } from '../../components';
 
 import * as S from './PoolServiceSection.style';
 

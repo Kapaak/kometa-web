@@ -15,6 +15,7 @@ import {
   PoolDetailFirstLectureSection,
   PoolDetailHeroSection,
   PoolDetailSkillLevelSection,
+  PoolDetailSkillsGuideSection,
 } from './parts';
 
 interface SwimmingPoolDetailScreenProps {
@@ -58,6 +59,7 @@ export function SwimmingPoolDetailScreen({
       <PoolDetailAboutSection />
       <PoolDetailSkillLevelSection />
       <PoolDetailFirstLectureSection />
+      <PoolDetailSkillsGuideSection />
     </BreadcrumbsLayout>
   );
 }
