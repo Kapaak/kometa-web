@@ -2,11 +2,11 @@ import { render } from '@testing-library/react';
 
 import { withTheme } from '~/ui/theme';
 
-import { H1 } from './Headline';
+import { Headline } from './Headline';
 
-describe('H1', () => {
+describe('Headline', () => {
   it('should render successfully', () => {
-    const { baseElement } = render(withTheme(<H1>Headline</H1>));
+    const { baseElement } = render(withTheme(<Headline>Headline</Headline>));
 
     expect(baseElement).toBeTruthy();
     expect(baseElement).toMatchSnapshot();
