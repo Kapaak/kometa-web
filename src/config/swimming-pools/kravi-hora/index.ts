@@ -36,6 +36,5 @@ export const kraviHoraConfig: SwimmingPoolConfig = {
   categories: kraviHoraCategories,
   applicationCategories: kraviHoraCategories,
   detailInformation: kraviHoraPoolDetailInformation,
-  firstLectureImageAlt: 'Děti na první lekci na bazénu Kraví hora',
   swimmingSkillsGuideUrl: '/files/kravi-hora/plavecke-schopnosti.pdf',
 };

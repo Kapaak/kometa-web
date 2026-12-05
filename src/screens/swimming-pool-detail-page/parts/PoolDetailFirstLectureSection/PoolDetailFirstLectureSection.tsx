@@ -36,7 +36,11 @@ export function PoolDetailFirstLectureSection() {
         <S.FirstLectureContainer>
           <S.SectionWrapper>
             <S.ImageContainer>
-              <S.Image src={image} alt={firstLectureImageAlt} fill />
+              <S.Image
+                src={image}
+                alt={firstLectureImageAlt ?? 'Děti na první lekci plavání'}
+                fill
+              />
             </S.ImageContainer>
 
             <VerticalStack flex="1 1 50%" gap="2.4rem">

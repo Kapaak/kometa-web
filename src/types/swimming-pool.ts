@@ -125,7 +125,8 @@ export type SwimmingPoolConfig = {
   // Categories that accept online applications.
   applicationCategories: SwimmingCategoryId[];
   detailInformation: Partial<Record<SwimmingCategoryId, PoolInformation>>;
-  firstLectureImageAlt: string;
+  // Needed only when some category has `initialLectureSection`.
+  firstLectureImageAlt?: string;
   // PDF that helps to choose the right course, shown below the services.
   swimmingSkillsGuideUrl?: string;
 };
