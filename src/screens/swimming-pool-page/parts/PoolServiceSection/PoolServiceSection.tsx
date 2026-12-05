@@ -3,7 +3,7 @@ import { MaxWidth } from '~/ui/components/atoms';
 import { ServiceCardDescription } from '~/ui/components/molecules';
 import { getSwimmingPoolPath } from '~/utils/swimming-pool';
 
-import { IndividualCourse } from '../../components';
+import { IndividualCourse, SwimmingSkillsGuide } from '../../components';
 
 import * as S from './PoolServiceSection.style';
 
@@ -29,6 +29,7 @@ export const PoolServiceSection = () => {
             />
           ))}
         </S.Services>
+        <SwimmingSkillsGuide />
         <IndividualCourse />
       </MaxWidth>
     </S.ServiceSection>

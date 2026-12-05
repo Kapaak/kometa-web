@@ -126,4 +126,6 @@ export type SwimmingPoolConfig = {
   applicationCategories: SwimmingCategoryId[];
   detailInformation: Partial<Record<SwimmingCategoryId, PoolInformation>>;
   firstLectureImageAlt: string;
+  // PDF that helps to choose the right course, shown below the services.
+  swimmingSkillsGuideUrl?: string;
 };

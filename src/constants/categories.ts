@@ -28,4 +28,12 @@ export const swimmingCategories = [
     name: 'school',
     path: 'skoly',
   },
+  {
+    name: 'fish',
+    path: 'rybicky',
+  },
+  {
+    name: 'dolphin',
+    path: 'delfinci',
+  },
 ];

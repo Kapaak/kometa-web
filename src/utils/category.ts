@@ -11,6 +11,8 @@ const categoryIdMap: Record<string, string> = {
   [SwimmingCategoryId.ADULT]: SwimmingCategoryTranslation.ADULT,
   [SwimmingCategoryId.KINDERGARTEN]: SwimmingCategoryTranslation.KINDERGARTEN,
   [SwimmingCategoryId.SCHOOL]: SwimmingCategoryTranslation.SCHOOL,
+  [SwimmingCategoryId.FISH]: SwimmingCategoryTranslation.FISH,
+  [SwimmingCategoryId.DOLPHIN]: SwimmingCategoryTranslation.DOLPHIN,
 };
 
 const categorySlugIdMap: Record<string, string> = {
@@ -20,6 +22,8 @@ const categorySlugIdMap: Record<string, string> = {
   [SwimmingCategorySlug.ADULT]: SwimmingCategoryId.ADULT,
   [SwimmingCategorySlug.KINDERGARTEN]: SwimmingCategoryId.KINDERGARTEN,
   [SwimmingCategorySlug.SCHOOL]: SwimmingCategoryId.SCHOOL,
+  [SwimmingCategorySlug.FISH]: SwimmingCategoryId.FISH,
+  [SwimmingCategorySlug.DOLPHIN]: SwimmingCategoryId.DOLPHIN,
 };
 
 const categoryTranslationMap: Record<string, string> = {
@@ -29,6 +33,8 @@ const categoryTranslationMap: Record<string, string> = {
   [SwimmingCategorySlug.ADULT]: SwimmingCategoryTranslation.ADULT,
   [SwimmingCategorySlug.KINDERGARTEN]: SwimmingCategoryTranslation.KINDERGARTEN,
   [SwimmingCategorySlug.SCHOOL]: SwimmingCategoryTranslation.SCHOOL,
+  [SwimmingCategorySlug.FISH]: SwimmingCategoryTranslation.FISH,
+  [SwimmingCategorySlug.DOLPHIN]: SwimmingCategoryTranslation.DOLPHIN,
 };
 
 export function getCategoryIdBySlug(slug: string): string {

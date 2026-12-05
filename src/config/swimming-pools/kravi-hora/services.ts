@@ -8,11 +8,20 @@ import { PoolService } from '~/types/swimming-pool';
 // Texts are taken from https://www.plavanikometa.cz/kravi-hora/
 export const kraviHoraServices: PoolService[] = [
   {
-    id: SwimmingCategorySlug.BASIC,
-    title: 'Rybičky a delfínci',
+    id: SwimmingCategorySlug.FISH,
+    title: 'Rybičky',
     description:
-      'Učíme plavat děti již od 3 let na malém (hrátkovém) bazénku. Děti rozdělujeme dle šikovnosti na rybičky a delfíny.',
-    tags: ['děti od 3 let'],
+      'Neplavci od 3 let. Formou her na malém bazénku pomáháme překonat strach z vody a učíme základní plavecké dovednosti.',
+    tags: ['děti od 3 let', 'neplavci'],
+    src: BasicLecture,
+    alt: 'Smějící se dítě ve vodě',
+  },
+  {
+    id: SwimmingCategorySlug.DOLPHIN,
+    title: 'Delfínci',
+    description:
+      'Plavci, kteří se učí základy kraulu a znaku. Šikovné děti připravujeme na přechod na velký bazén.',
+    tags: ['děti od 3 let', 'plavci'],
     src: BasicLecture,
     alt: 'Smějící se dítě ve vodě',
   },

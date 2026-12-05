@@ -83,6 +83,8 @@ export function transformAvailableCourse(
     adult: SwimmingCategoryTranslation.ADULT,
     kindergarten: SwimmingCategoryTranslation.KINDERGARTEN,
     school: SwimmingCategoryTranslation.SCHOOL,
+    fish: SwimmingCategoryTranslation.FISH,
+    dolphin: SwimmingCategoryTranslation.DOLPHIN,
   };
 
   return {

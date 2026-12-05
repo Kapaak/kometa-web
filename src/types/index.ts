@@ -30,6 +30,8 @@ export enum SwimmingCategoryId {
   ADULT = 'adult',
   KINDERGARTEN = 'kindergarten',
   SCHOOL = 'school',
+  FISH = 'fish',
+  DOLPHIN = 'dolphin',
 }
 
 export enum SwimmingCategorySlug {
@@ -39,6 +41,8 @@ export enum SwimmingCategorySlug {
   ADULT = 'plavani-pro-dospele',
   KINDERGARTEN = 'skolky',
   SCHOOL = 'skoly',
+  FISH = 'rybicky',
+  DOLPHIN = 'delfinci',
 }
 
 export enum SwimmingCategoryTranslation {
@@ -48,6 +52,8 @@ export enum SwimmingCategoryTranslation {
   ADULT = 'Plavání pro dospělé',
   KINDERGARTEN = 'Školky',
   SCHOOL = 'Školy',
+  FISH = 'Rybičky',
+  DOLPHIN = 'Delfínci',
 }
 
 export enum Category {

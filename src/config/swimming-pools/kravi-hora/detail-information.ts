@@ -9,7 +9,8 @@ import { luzankyPoolDetailInformation } from '../luzanky/detail-information';
 // Texts are taken from https://www.plavanikometa.cz/kravi-hora/ and its FAQ.
 
 export const kraviHoraCategories = [
-  SwimmingCategoryId.BASIC,
+  SwimmingCategoryId.FISH,
+  SwimmingCategoryId.DOLPHIN,
   SwimmingCategoryId.ADVANCED,
   SwimmingCategoryId.CONDITION,
 ];
@@ -21,11 +22,6 @@ const LARGE_POOL = {
 
 // Lesson length is the same as in Lužánky.
 const DURATION = 55;
-
-// General text about the club, shared with Lužánky.
-const CLUB_DESCRIPTION =
-  luzankyPoolDetailInformation[SwimmingCategoryId.BASIC]?.aboutSection
-    ?.description;
 
 // TODO(kravi-hora): when to arrive, changing rooms and handing over of children.
 const FIRST_LECTURE: PoolInformation['initialLectureSection'] = {
@@ -49,31 +45,21 @@ const FIRST_LECTURE: PoolInformation['initialLectureSection'] = {
 export const kraviHoraPoolDetailInformation: Partial<
   Record<SwimmingCategoryId, PoolInformation>
 > = {
-  [SwimmingCategoryId.BASIC]: {
+  [SwimmingCategoryId.FISH]: {
     image: BasicLecture,
     heroSection: {
       description:
-        'Učíme plavat děti již od 3 let na malém (hrátkovém) bazénku. Děti rozdělujeme dle šikovnosti na rybičky a delfíny.',
+        'Rybičky jsou neplavci od 3 let. Pomáháme překonat strach z vody. Formou her a zábavného plavání děti učíme základním plaveckým dovednostem, kopání nohou a udržení těla na hladině.',
       duration: DURATION,
     },
-    aboutSection:
-      luzankyPoolDetailInformation[SwimmingCategoryId.BASIC]?.aboutSection,
-    skillLevelSection: {
-      data: [
-        {
-          title: 'Rozdělení do skupin',
-          descriptions: [
-            {
-              label: 'Rybičky (neplavci)',
-              text: 'Pomáháme překonat strach z vody. Formou her a zábavného plavání děti učíme základním plaveckým dovednostem, kopání nohou a udržení těla na hladině.',
-            },
-            {
-              label: 'Delfínci (plavci)',
-              text: 'Zde se již děti učí základy plaveckých způsobů kraul a znak. Šikovné děti připravujeme na velký bazén.',
-            },
-          ],
-        },
-      ],
+    initialLectureSection: FIRST_LECTURE,
+  },
+  [SwimmingCategoryId.DOLPHIN]: {
+    image: BasicLecture,
+    heroSection: {
+      description:
+        'Delfínci jsou plavci, kteří se již učí základy plaveckých způsobů kraul a znak. Šikovné děti připravujeme na velký bazén.',
+      duration: DURATION,
     },
     initialLectureSection: FIRST_LECTURE,
   },
@@ -85,7 +71,6 @@ export const kraviHoraPoolDetailInformation: Partial<
       duration: DURATION,
       poolParameters: LARGE_POOL,
     },
-    aboutSection: { description: CLUB_DESCRIPTION },
     initialLectureSection: FIRST_LECTURE,
   },
   [SwimmingCategoryId.CONDITION]: {
@@ -96,8 +81,6 @@ export const kraviHoraPoolDetailInformation: Partial<
       duration: DURATION,
       poolParameters: LARGE_POOL,
     },
-    aboutSection:
-      luzankyPoolDetailInformation[SwimmingCategoryId.CONDITION]?.aboutSection,
     skillLevelSection:
       luzankyPoolDetailInformation[SwimmingCategoryId.CONDITION]
         ?.skillLevelSection,

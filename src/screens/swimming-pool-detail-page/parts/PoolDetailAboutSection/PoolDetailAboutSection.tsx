@@ -20,8 +20,11 @@ export function PoolDetailAboutSection() {
   const swimmingPoolDetailInformation =
     detailInformation?.[categoryId as SwimmingCategoryId];
 
-  const { description, lectureFocus } =
-    swimmingPoolDetailInformation?.aboutSection ?? {};
+  const aboutSection = swimmingPoolDetailInformation?.aboutSection;
+
+  if (!aboutSection) return null;
+
+  const { description, lectureFocus } = aboutSection;
 
   return (
     <S.AboutSection>
