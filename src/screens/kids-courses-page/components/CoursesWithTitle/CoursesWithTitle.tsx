@@ -47,6 +47,14 @@ function getChipsForCourse(course: TransformedKidsCourse): string[] {
     if (category === SwimmingCategoryId.CONDITION) {
       chips.push(SwimmingCategoryTranslation.CONDITION);
     }
+
+    if (category === SwimmingCategoryId.FISH) {
+      chips.push(SwimmingCategoryTranslation.FISH);
+    }
+
+    if (category === SwimmingCategoryId.DOLPHIN) {
+      chips.push(SwimmingCategoryTranslation.DOLPHIN);
+    }
   });
 
   if (course.isSchoolOrKindergartenAvailable) {
