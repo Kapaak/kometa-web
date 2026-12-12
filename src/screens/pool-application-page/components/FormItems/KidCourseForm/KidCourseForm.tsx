@@ -14,6 +14,7 @@ import { binaryOptions, genderOptions } from '~/utils/options';
 import { getSemesterPrice } from '~/utils/price';
 
 import { useApplicationFormContext } from '../../../contexts/ApplicationFormContext';
+import { GdprConsentLabel } from '../../GdprConsentLabel';
 import * as FormItems from '../FormItems.style';
 
 export function KidCourseForm() {
@@ -225,7 +226,7 @@ export function KidCourseForm() {
           required="Termín musí být vyplněný"
         />
 
-        <VerticalStack gap="2rem" justify="flex-end" align="flex-end">
+        <VerticalStack gap="0.8rem" justify="flex-end" align="flex-end">
           <ControlledCheckbox
             name="gdprConsent"
             label={
@@ -243,6 +244,10 @@ export function KidCourseForm() {
                 a že s nimi souhlasím.
               </Text>
             }
+          />
+          <ControlledCheckbox
+            name="personalDataConsent"
+            label={<GdprConsentLabel />}
           />
         </VerticalStack>
       </FormItems.FormColumn>

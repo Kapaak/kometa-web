@@ -17,6 +17,7 @@ export type KidCourseFormFields = {
   lessonsDayTime?: string;
   lessonsPrice?: number;
   gdprConsent?: boolean;
+  personalDataConsent?: boolean;
   nationality?: string;
 };
 
@@ -39,6 +40,7 @@ export type AdultCourseFormFields = {
   lessonsDayTime: string;
   lessonsPrice: number;
   gdprConsent: boolean;
+  personalDataConsent: boolean;
   nationality?: string;
 };
 
@@ -55,4 +57,5 @@ export type ScholarCourseFormFields = {
   lessonsPrice: number;
   lessonsDayTime: string;
   gdprConsent: boolean;
+  personalDataConsent: boolean;
 };

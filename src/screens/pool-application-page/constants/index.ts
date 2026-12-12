@@ -21,4 +21,5 @@ export const testFormData = {
   dateOfBirth: '2020-01-01',
   nationality: '1',
   gdprConsent: true,
+  personalDataConsent: true,
 };

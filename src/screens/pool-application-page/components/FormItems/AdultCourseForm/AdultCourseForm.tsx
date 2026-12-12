@@ -14,6 +14,7 @@ import { binaryOptions, genderOptions } from '~/utils/options';
 import { getSemesterPrice } from '~/utils/price';
 
 import { useApplicationFormContext } from '../../../contexts/ApplicationFormContext';
+import { GdprConsentLabel } from '../../GdprConsentLabel';
 import * as FormItems from '../FormItems.style';
 
 export function AdultCourseForm() {
@@ -229,24 +230,30 @@ export function AdultCourseForm() {
           />
         </FormItems.FormColumnItems>
 
-        <ControlledCheckbox
-          name="gdprConsent"
-          label={
-            <Text>
-              Potvrzuji, že jsem se seznámil(a) s{' '}
-              <Text as="span" color={primary.main}>
-                <A
-                  href="/files/PODMINKY_PRIJETI_DOSPELI.pdf"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  podmínkami přijetí
-                </A>{' '}
+        <VerticalStack gap="0.8rem">
+          <ControlledCheckbox
+            name="gdprConsent"
+            label={
+              <Text>
+                Potvrzuji, že jsem se seznámil(a) s{' '}
+                <Text as="span" color={primary.main}>
+                  <A
+                    href="/files/PODMINKY_PRIJETI_DOSPELI.pdf"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    podmínkami přijetí
+                  </A>{' '}
+                </Text>
+                a že s nimi souhlasím.
               </Text>
-              a že s nimi souhlasím.
-            </Text>
-          }
-        />
+            }
+          />
+          <ControlledCheckbox
+            name="personalDataConsent"
+            label={<GdprConsentLabel />}
+          />
+        </VerticalStack>
       </FormItems.FormColumn>
     </VerticalStack>
   );
