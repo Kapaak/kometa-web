@@ -74,12 +74,14 @@ export function ApplicationForm({ categoryId }: ApplicationFormProps) {
         isAdultCategory: categoryId === SwimmingCategoryId.ADULT,
       }),
       gdprConsent: false,
+      personalDataConsent: false,
       gender: undefined,
     },
   });
   const { handleSubmit, watch, getValues, reset } = form;
 
   const gdprConsent = watch('gdprConsent');
+  const personalDataConsent = watch('personalDataConsent');
 
   const lectureId = watch('lessonsDayTime');
   const lectureById = getLectureById(lectureId ?? '');
@@ -197,7 +199,7 @@ export function ApplicationForm({ categoryId }: ApplicationFormProps) {
         {isKidCourse && <KidCourseForm />}
         {isAdultCourse && <AdultCourseForm />}
 
-        <Flex justify="flex-end" gap="1rem">
+        <Flex justify="flex-end" gap="1rem" padding="2rem 0 0">
           {isDevelopment && (
             <>
               <Button
@@ -230,7 +232,10 @@ export function ApplicationForm({ categoryId }: ApplicationFormProps) {
           )}
           <Button
             disabled={
-              (!gdprConsent || isLoading || isSendingEmail) &&
+              (!gdprConsent ||
+                !personalDataConsent ||
+                isLoading ||
+                isSendingEmail) &&
               !showSuccessDialog
             }
             loading={(isLoading || isSendingEmail) && !showSuccessDialog}
